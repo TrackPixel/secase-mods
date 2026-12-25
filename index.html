@@ -98,12 +98,36 @@
   <label>Name or e-mail</label><input id="inName" placeholder="e.g. sepp">
   <label style="margin-top:10px;display:block">Pin code (your own)</label><input id="inPin" type="password" placeholder="4 digits">
   <button class="btn-green" style="width:100%;margin-top:16px" id="doLogin">Log in</button>
-  <div class="note">New here? Your account is made with the name + pin you type. Stays only on this computer. Do <b>not</b> use a real password from something else.</div>
+  <div style="text-align:center;color:var(--dim);margin:12px 0 4px;font-size:13px">or</div>
+  <button class="btn-ghost" style="width:100%" id="msLogin">🪟 Sign in with Microsoft (same as Minecraft)</button>
+  <div class="note">New here? Your account is made with the name + pin you type, or sign in with your Microsoft account (the same one you use for Minecraft). Everything stays only on this computer. Do <b>not</b> type a real password here.</div>
 </div></dialog>
 
 <dialog id="playDlg"><button class="close" data-close>&times;</button><div class="dlg-in" id="playBody"></div></dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3/lib/msal-browser.min.js"></script>
 <script>
+// ---- Microsoft login (same account as Minecraft) ----
+// Paste your Azure app Client ID here after the one-time registration (see SETUP-microsoft-login.md):
+const MS_CLIENT_ID = "";
+let msalApp = null;
+function msInit(){
+  if(!MS_CLIENT_ID || typeof msal === "undefined") return null;
+  if(!msalApp) msalApp = new msal.PublicClientApplication({ auth:{ clientId: MS_CLIENT_ID, redirectUri: location.origin + location.pathname } });
+  return msalApp;
+}
+async function msLogin(){
+  if(!MS_CLIENT_ID){ alert("Microsoft-login is nog niet ingesteld. Dit heeft één keer een gratis registratie nodig (zie SETUP-microsoft-login.md). Gebruik zolang de naam + pincode."); return; }
+  try{
+    const app = msInit();
+    const res = await app.loginPopup({ scopes:["User.Read"] });
+    const acc = res.account; const name = acc.name || acc.username;
+    const users = DB.users; if(!users[name]) users[name] = { ms:true }; DB.users = users;
+    session = { name:name, ms:true }; save();
+    document.getElementById("loginDlg").close(); refresh();
+  }catch(e){ /* user closed the popup */ }
+}
+
 const MODS = [
   {id:"enderite", name:"Enderite Golem", mc:"1.21.1", info:"Enderite ore, tools, armor that reflects 50% damage, End villagers and the Enderite Golem.", file:"enderite-1.7.0.jar", zip:"Enderite-Golem-CurseForge-1.7.0.zip", fabric:true},
   {id:"kloon", name:"Clone Miner", mc:"1.21.1", info:"Every 10 blocks you mine you get a clone that mines its own 50x50 plot. Infinite Chest, double loot.", file:"kloonmijner-1.1.0.jar", zip:"KloonMijner-1.1.0-curseforge.zip", fabric:true},
@@ -240,6 +264,7 @@ $("#clearLog").onclick=()=>{ if(confirm("Clear all notifications?")){ localStora
 
 // ---- login ----
 $("#loginBtn").onclick=()=>$("#loginDlg").showModal();
+$("#msLogin").onclick=msLogin;
 $("#logoutBtn").onclick=()=>{session=null;save();refresh()};
 $("#doLogin").onclick=()=>{
   const name=$("#inName").value.trim(),pin=$("#inPin").value.trim();
