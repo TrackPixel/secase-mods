@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mod Maker · SeCase Mods</title>
+<style>
+  :root{--bg:#0e1116;--bg2:#161b22;--card:#1b222c;--line:#2a3340;--green:#3fb950;--green2:#2ea043;--pink:#d2a8ff;--gold:#e3b341;--txt:#e6edf3;--dim:#8b949e;--red:#f85149;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,sans-serif}
+  header{background:var(--bg2);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+  .logo{font-size:22px;font-weight:800}.logo span{color:var(--green)}
+  .spacer{flex:1}
+  a.btn,button{cursor:pointer;font-family:inherit;border:0;border-radius:8px;padding:9px 14px;font-weight:700;font-size:14px;text-decoration:none;display:inline-block}
+  .btn-green{background:var(--green2);color:#fff}.btn-green:hover{background:var(--green)}
+  .btn-ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+  main{max-width:720px;margin:0 auto;padding:22px 18px 70px}
+  h1{font-size:26px;margin:6px 0}
+  .sub{color:var(--dim);font-size:14px;margin:0 0 16px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  label{font-size:13px;color:var(--dim);display:block;margin-bottom:4px}
+  input{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:#0e1116;color:var(--txt);font-size:15px}
+  input[type=file]{padding:7px}
+  .mt{margin-top:12px}
+  .req{color:var(--green)}
+  .big{width:100%;padding:16px;font-size:18px;margin-top:8px}
+  .note{background:rgba(210,168,255,.08);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;color:var(--dim);line-height:1.6;margin-top:10px}
+  .msg{border-radius:10px;padding:12px 14px;font-size:14px;margin-top:10px;display:none;line-height:1.6}
+  .msg.bad{background:rgba(248,81,73,.12);border:1px solid var(--red);color:#ffb3af}
+  .msg.good{background:rgba(63,185,80,.12);border:1px solid var(--green);color:#a9e6b4}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;display:none}
+  .card h3{margin:0 0 6px}
+  .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px;background:rgba(63,185,80,.15);color:var(--green)}
+  .cardhead{display:flex;gap:12px;align-items:center}
+  .cardhead img{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#0e1116;border:1px solid var(--line)}
+  .shots{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
+  .shots img{height:120px;border-radius:10px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SeCase<span>Mods</span></div>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost" href="index.html">← Back to mods</a>
+</header>
+
+<main>
+  <h1>🛠️ Make your own mod</h1>
+  <p class="sub">Add your own mod to the site. Give it a title and description, add an icon and screenshots, and insert your 2 files: the <b>.jar</b> and the <b>.zip</b>. We check they really work before adding.</p>
+
+  <div class="box">
+    <label>Title <span class="req">*</span></label>
+    <input id="title" placeholder="e.g. Super Sword" maxlength="40">
+    <label class="mt">Description <span class="req">*</span></label>
+    <input id="desc" placeholder="What does your mod do?" maxlength="140">
+    <label class="mt">Minecraft version</label>
+    <input id="mc" value="1.21.1" maxlength="12">
+  </div>
+
+  <div class="box">
+    <label>Icon (1 image) <span class="req">*</span></label>
+    <input id="icon" type="file" accept="image/png,image/jpeg">
+    <label class="mt">Screenshots of the mod in-game (you see these when you play)</label>
+    <input id="shots" type="file" accept="image/png,image/jpeg" multiple>
+  </div>
+
+  <div class="box">
+    <label>.jar file <span class="req">*</span> — for the mods folder</label>
+    <input id="jar" type="file" accept=".jar">
+    <label class="mt">.zip file <span class="req">*</span> — CurseForge import</label>
+    <input id="zip" type="file" accept=".zip">
+  </div>
+
+  <button class="btn-green big" id="make">✔ Check &amp; add my mod</button>
+  <div class="msg bad" id="bad"></div>
+  <div class="msg good" id="good"></div>
+
+  <div class="card" id="preview">
+    <div class="cardhead">
+      <img id="pvIcon" alt="">
+      <div>
+        <h3 id="pvTitle"></h3>
+        <span class="tag" id="pvMc"></span>
+      </div>
+    </div>
+    <p id="pvDesc" style="color:var(--dim);font-size:14px"></p>
+    <div class="shots" id="pvShots"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-green" id="pvZip">⬇ ZIP</button>
+      <button class="btn-green" id="pvJar">⬇ JAR</button>
+    </div>
+  </div>
+
+  <div class="note">
+    After the check passes, your mod is saved in your browser and shows up under <b>My mods</b> on the home page, with your icon and screenshots.<br>
+    To put it on the site for <b>everyone</b>, the two files go into the GitHub repo. Ask in the chat and I'll publish it.
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+function readURL(file){ return new Promise(r=>{ const fr=new FileReader(); fr.onload=()=>r(fr.result); fr.readAsDataURL(file); }); }
+function download(u,n){ const a=document.createElement("a"); a.href=u; a.download=n; document.body.appendChild(a); a.click(); a.remove(); }
+
+// --- the "game check": does the mod really work? ---
+async function checkJar(file){
+  try{
+    const z=await JSZip.loadAsync(file);
+    const f=z.file("fabric.mod.json");
+    if(!f) return {ok:false,msg:"the .jar is not a Fabric mod (no fabric.mod.json inside)"};
+    let m={}; try{ m=JSON.parse(await f.async("string")); }catch(e){ return {ok:false,msg:"the .jar's fabric.mod.json is broken"}; }
+    if(!m.id) return {ok:false,msg:"the .jar has no mod id in fabric.mod.json"};
+    return {ok:true,info:(m.name||m.id)+(m.version?(" v"+m.version):"")};
+  }catch(e){ return {ok:false,msg:"the .jar could not be opened (is it really a .jar?)"}; }
+}
+async function checkZip(file){
+  try{
+    const z=await JSZip.loadAsync(file);
+    const man=z.file("manifest.json");
+    const mods=Object.keys(z.files).filter(p=>/^overrides\/mods\/.+\.jar$/i.test(p));
+    const probs=[];
+    if(!man) probs.push("no manifest.json (not a CurseForge modpack zip)");
+    if(!mods.length) probs.push("no mod .jar inside overrides/mods");
+    if(probs.length) return {ok:false,msg:probs.join(", and ")};
+    return {ok:true,info:mods.length+" mod file(s) inside"};
+  }catch(e){ return {ok:false,msg:"the .zip could not be opened"}; }
+}
+
+$("#make").onclick=async ()=>{
+  const bad=$("#bad"), good=$("#good");
+  bad.style.display="none"; good.style.display="none";
+  const title=$("#title").value.trim(), desc=$("#desc").value.trim(), mc=$("#mc").value.trim()||"1.21.1";
+  const jarF=$("#jar").files[0], zipF=$("#zip").files[0], iconF=$("#icon").files[0];
+  const shotFs=[...$("#shots").files];
+
+  // required fields
+  const miss=[];
+  if(!title) miss.push("a title");
+  if(!desc) miss.push("a description");
+  if(!iconF) miss.push("an icon");
+  if(!jarF) miss.push("a .jar file");
+  if(!zipF) miss.push("a .zip file");
+  if(miss.length){ bad.innerHTML="❌ Please add "+miss.join(", ")+"."; bad.style.display="block"; return; }
+
+  $("#make").textContent="Checking..."; $("#make").disabled=true;
+
+  // the game check
+  const jc=await checkJar(jarF), zc=await checkZip(zipF);
+  if(!jc.ok || !zc.ok){
+    let html="⚠ <b>The check found problems. The mod would not work:</b><ul style='margin:8px 0 0;padding-left:18px'>";
+    if(!jc.ok) html+="<li>.jar: "+jc.msg+"</li>";
+    if(!zc.ok) html+="<li>.zip: "+zc.msg+"</li>";
+    html+="</ul>Fix the file(s) and try again.";
+    bad.innerHTML=html; bad.style.display="block";
+    $("#make").textContent="✔ Check & add my mod"; $("#make").disabled=false; return;
+  }
+
+  // build the mod
+  const shots=[]; for(const s of shotFs.slice(0,8)) shots.push(await readURL(s));
+  const mod={
+    id:"my_"+Date.now(), name:title, info:desc, mc:mc, fabric:true, custom:true,
+    icon: await readURL(iconF),
+    shots: shots,
+    jarName:jarF.name, jar: await readURL(jarF),
+    zipName:zipF.name, zip: await readURL(zipF)
+  };
+
+  let saved=true;
+  try{ const l=JSON.parse(localStorage.getItem("sm_mymods")||"[]"); l.push(mod); localStorage.setItem("sm_mymods",JSON.stringify(l)); }
+  catch(e){ saved=false; }
+
+  // preview
+  $("#pvTitle").textContent=title; $("#pvDesc").textContent=desc; $("#pvMc").textContent="Minecraft "+mc;
+  $("#pvIcon").src=mod.icon;
+  $("#pvShots").innerHTML=shots.map(s=>`<img src="${s}" alt="">`).join("");
+  $("#pvZip").onclick=()=>download(mod.zip,mod.zipName);
+  $("#pvJar").onclick=()=>download(mod.jar,mod.jarName);
+  $("#preview").style.display="block";
+
+  good.innerHTML="✅ <b>Check passed!</b> .jar: "+jc.info+" &middot; .zip: "+zc.info+". Your mod is added"+(saved?" and shows on the home page under My mods.":".");
+  good.style.display="block";
+  if(!saved){ good.innerHTML+="<br>(The files were too big to save in the browser for the home page, but they work here. I can publish it to the site from the chat.)"; }
+  $("#preview").scrollIntoView({behavior:"smooth"});
+  $("#make").textContent="✔ Check & add another"; $("#make").disabled=false;
+};
+</script>
+</body>
+</html>

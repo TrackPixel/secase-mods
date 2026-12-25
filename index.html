@@ -5,35 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SeCase Mods</title>
 <style>
-  :root{
-    --bg:#0e1116; --bg2:#161b22; --card:#1b222c; --line:#2a3340;
-    --green:#3fb950; --green2:#2ea043; --pink:#d2a8ff; --gold:#e3b341;
-    --txt:#e6edf3; --dim:#8b949e; --red:#f85149;
-  }
+  :root{--bg:#0e1116;--bg2:#161b22;--card:#1b222c;--line:#2a3340;--green:#3fb950;--green2:#2ea043;--pink:#d2a8ff;--gold:#e3b341;--txt:#e6edf3;--dim:#8b949e;--red:#f85149;}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,sans-serif}
   header{background:var(--bg2);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
-  .logo{font-size:22px;font-weight:800;letter-spacing:.5px}
-  .logo span{color:var(--green)}
+  .logo{font-size:22px;font-weight:800;letter-spacing:.5px}.logo span{color:var(--green)}
   .spacer{flex:1}
   .pill{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-weight:700;display:flex;align-items:center;gap:8px}
-  button{cursor:pointer;font-family:inherit;border:0;border-radius:8px;padding:9px 14px;font-weight:700;font-size:14px}
-  .btn-green{background:var(--green2);color:#fff}
-  .btn-green:hover{background:var(--green)}
+  a.navbtn,button{cursor:pointer;font-family:inherit;border:0;border-radius:8px;padding:9px 14px;font-weight:700;font-size:14px;text-decoration:none;display:inline-block}
+  .btn-green{background:var(--green2);color:#fff}.btn-green:hover{background:var(--green)}
   .btn-ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
   .btn-ghost:hover{border-color:var(--green)}
+  .btn-red{background:rgba(248,81,73,.15);color:#ffb3af;border:1px solid var(--red)}
+  .btn-warn{background:rgba(227,179,65,.15);color:var(--gold);border:1px solid var(--gold)}
   main{max-width:1050px;margin:0 auto;padding:22px 18px 60px}
   h2{margin:26px 0 12px;font-size:18px}
   .sub{color:var(--dim);font-size:14px;margin:-6px 0 16px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
   .card h3{margin:0;font-size:17px}
+  .chead{display:flex;gap:10px;align-items:center}
+  .chead img{width:44px;height:44px;border-radius:9px;object-fit:cover;background:#0e1116;border:1px solid var(--line)}
   .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px;display:inline-block}
   .tag.free{background:rgba(63,185,80,.15);color:var(--green)}
   .tag.mc{background:rgba(210,168,255,.12);color:var(--pink)}
+  .tag.warn{background:rgba(227,179,65,.15);color:var(--gold)}
   .card p{margin:0;color:var(--dim);font-size:13px;line-height:1.5;flex:1}
   .row{display:flex;gap:8px;flex-wrap:wrap}
-  dialog{border:1px solid var(--line);background:var(--bg2);color:var(--txt);border-radius:14px;padding:0;max-width:440px;width:92%}
+  dialog{border:1px solid var(--line);background:var(--bg2);color:var(--txt);border-radius:14px;padding:0;max-width:460px;width:92%}
   dialog::backdrop{background:rgba(0,0,0,.6)}
   .dlg-in{padding:22px}
   .dlg-in h3{margin:0 0 12px}
@@ -43,18 +42,22 @@
   label{font-size:13px;color:var(--dim)}
   .note{background:rgba(210,168,255,.08);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;color:var(--dim);line-height:1.6;margin-top:10px}
   .close{position:absolute;top:10px;right:12px;background:none;color:var(--dim);font-size:22px;padding:4px 10px}
-  .dropzone{border:2px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--dim);background:var(--bg2);cursor:pointer}
-  .dropzone.hot{border-color:var(--green);color:var(--green)}
+  .dropzone{border:2px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--dim);background:var(--bg2)}
   .hidden{display:none !important}
-  .adminbar{background:rgba(227,179,65,.08);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;font-size:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .adminbar{background:rgba(227,179,65,.08);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px}
   .chip{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:18px;padding:7px 14px;font-size:13px}
   .chip.active{background:var(--green2);color:#fff;border-color:var(--green2)}
+  .shots{display:flex;gap:8px;overflow-x:auto;margin:4px 0}
+  .shots img{height:120px;border-radius:10px;border:1px solid var(--line)}
+  .log{max-height:220px;overflow:auto;margin-top:8px}
+  .log div{padding:6px 0;border-top:1px solid var(--line);font-size:13px}
 </style>
 </head>
 <body>
 <header>
   <div class="logo">SeCase<span>Mods</span></div>
   <div class="spacer"></div>
+  <a class="navbtn btn-ghost" href="maker.html" style="color:var(--txt)">🛠️ Make your own mod</a>
   <div class="pill" id="userPill"><span>Not logged in</span></div>
   <button class="btn-ghost" id="loginBtn">Log in</button>
   <button class="btn-ghost hidden" id="logoutBtn">Log out</button>
@@ -66,13 +69,19 @@
   </div>
 
   <div class="adminbar hidden" id="adminBar">
-    <b>👑 Admin</b>
-    <span>Players: <b id="userCount">0</b></span>
+    <div class="row" style="align-items:center;justify-content:space-between">
+      <b>👑 Admin</b>
+      <span>Players: <b id="userCount">0</b> &middot; Notifications: <b id="logCount">0</b></span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn-ghost" id="toggleLog">Show notifications</button>
+      <button class="btn-ghost" id="clearLog">Clear notifications</button>
+    </div>
+    <div class="log hidden" id="logBox"></div>
   </div>
 
   <h2>Mods</h2>
   <div class="sub">Click Play to download a mod and add it to Minecraft.</div>
-
   <input id="search" placeholder="🔎 Search a mod...">
   <div class="row" id="filters" style="margin:12px 0 16px">
     <button class="chip active" data-filter="all">All</button>
@@ -80,234 +89,166 @@
     <button class="chip" data-filter="1.21.1">1.21.1</button>
     <button class="chip" data-filter="26.3">26.3</button>
   </div>
-
   <div class="grid" id="modGrid"></div>
   <div id="noResult" class="sub hidden" style="margin-top:14px">No mods found.</div>
-
-  <h2>Upload your own mod</h2>
-  <div class="sub">Add your own <code>.jar</code> or <code>.zip</code>. Only you see it here (in your browser). To share it with everyone online, put the file in the GitHub repo.</div>
-  <div class="dropzone" id="drop">Drag a <b>.jar</b> or <b>.zip</b> here, or click to choose
-    <input type="file" id="fileIn" class="hidden" accept=".jar,.zip">
-  </div>
-  <div class="dropzone hidden" id="dropLocked" style="cursor:default;opacity:.7">🔒 Log in first to upload a mod.</div>
 </main>
 
-<!-- Login dialog -->
-<dialog id="loginDlg">
-  <button class="close" data-close>&times;</button>
-  <div class="dlg-in">
-    <h3>Log in / create account</h3>
-    <label>Name or e-mail</label>
-    <input id="inName" placeholder="e.g. sepp">
-    <label style="margin-top:10px;display:block">Pin code (your own)</label>
-    <input id="inPin" type="password" placeholder="4 digits">
-    <button class="btn-green" style="width:100%;margin-top:16px" id="doLogin">Log in</button>
-    <div class="note">New here? Your account is created with the name + pin you type. This stays only on this computer (in your browser). Do <b>not</b> use your real password from something else.</div>
-  </div>
-</dialog>
+<dialog id="loginDlg"><button class="close" data-close>&times;</button><div class="dlg-in">
+  <h3>Log in / create account</h3>
+  <label>Name or e-mail</label><input id="inName" placeholder="e.g. sepp">
+  <label style="margin-top:10px;display:block">Pin code (your own)</label><input id="inPin" type="password" placeholder="4 digits">
+  <button class="btn-green" style="width:100%;margin-top:16px" id="doLogin">Log in</button>
+  <div class="note">New here? Your account is made with the name + pin you type. Stays only on this computer. Do <b>not</b> use a real password from something else.</div>
+</div></dialog>
 
-<!-- Play dialog -->
-<dialog id="playDlg">
-  <button class="close" data-close>&times;</button>
-  <div class="dlg-in" id="playBody"></div>
-</dialog>
+<dialog id="playDlg"><button class="close" data-close>&times;</button><div class="dlg-in" id="playBody"></div></dialog>
 
 <script>
-// ---------- mod list ----------
-// file = the .jar (for the mods folder). zip = the CurseForge import file. extern = someone else's mod on CurseForge.
 const MODS = [
-  {id:"enderite", name:"Enderite Golem", mc:"1.21.1",
-   info:"Enderite ore, tools, armor that reflects 50% damage, End villagers and the Enderite Golem.",
-   file:"enderite-1.7.0.jar", zip:"Enderite-Golem-CurseForge-1.7.0.zip", fabric:true},
-  {id:"kloon", name:"Clone Miner", mc:"1.21.1",
-   info:"Every 10 blocks you mine you get a clone that mines its own 50x50 plot. With an Infinite Chest and double loot.",
-   file:"kloonmijner-1.1.0.jar", zip:"KloonMijner-1.1.0-curseforge.zip", fabric:true},
-  {id:"levende", name:"Living World", mc:"1.21.1",
-   info:"5-in-1: time-loop ghost, building mobs, a world that remembers deforestation, aging buildings and the reverse boss.",
-   file:"levende-wereld-1.0.0.jar", zip:"LevendeWereld-1.0.0.zip", fabric:true},
-  {id:"seedmap", name:"Seedmap 3D", mc:"26.3",
-   info:"Shows the pins of the Seedmap 3D app in your game: villages, temples, your homes and more.",
-   file:"seedmap3d-1.0.0.jar", zip:"Seedmap-3D-CurseForge-1.0.0.zip", fabric:true},
-  // Free mods by other people on CurseForge: we link to them (we may not host their file ourselves).
-  {id:"sodium", name:"Sodium", mc:"1.21.1", extern:true,
-   info:"Makes Minecraft much faster (more FPS). By CaffeineMC, free on CurseForge.",
-   curseforge:"https://www.curseforge.com/minecraft/mc-mods/sodium"},
-  {id:"jei", name:"Just Enough Items (JEI)", mc:"1.21.1", extern:true,
-   info:"Shows every recipe in your inventory. Super handy. Free on CurseForge.",
-   curseforge:"https://www.curseforge.com/minecraft/mc-mods/jei"}
+  {id:"enderite", name:"Enderite Golem", mc:"1.21.1", info:"Enderite ore, tools, armor that reflects 50% damage, End villagers and the Enderite Golem.", file:"enderite-1.7.0.jar", zip:"Enderite-Golem-CurseForge-1.7.0.zip", fabric:true},
+  {id:"kloon", name:"Clone Miner", mc:"1.21.1", info:"Every 10 blocks you mine you get a clone that mines its own 50x50 plot. Infinite Chest, double loot.", file:"kloonmijner-1.1.0.jar", zip:"KloonMijner-1.1.0-curseforge.zip", fabric:true},
+  {id:"levende", name:"Living World", mc:"1.21.1", info:"5-in-1: time-loop ghost, building mobs, a world that remembers deforestation, aging buildings and the reverse boss.", file:"levende-wereld-1.0.0.jar", zip:"LevendeWereld-1.0.0.zip", fabric:true},
+  {id:"seedmap", name:"Seedmap 3D", mc:"26.3", info:"Shows the pins of the Seedmap 3D app in your game: villages, temples, your homes and more.", file:"seedmap3d-1.0.0.jar", zip:"Seedmap-3D-CurseForge-1.0.0.zip", fabric:true},
+  {id:"battleroyale", name:"Battle Royale", mc:"1.21.1", info:"A Fortnite-style battle royale: a shrinking storm, loot chests, supply drops and Victory Royale for the last player standing. Use /br start.", file:"battleroyale-1.0.0.jar", zip:"BattleRoyale-1.0.0-curseforge.zip", fabric:true},
+  {id:"fortnitebuild", name:"Fortnite Build", mc:"1.21.1", info:"Fortnite-style building: hold a build tool and right-click to instantly place a wall, ramp, floor or roof. Costs wood.", file:"fortnitebuild-1.0.0.jar", zip:"FortniteBuild-1.0.0-curseforge.zip", fabric:true},
+  {id:"sodium", name:"Sodium", mc:"1.21.1", extern:true, info:"Makes Minecraft much faster (more FPS). By CaffeineMC, free on CurseForge.", curseforge:"https://www.curseforge.com/minecraft/mc-mods/sodium"},
+  {id:"jei", name:"Just Enough Items (JEI)", mc:"1.21.1", extern:true, info:"Shows every recipe in your inventory. Free on CurseForge.", curseforge:"https://www.curseforge.com/minecraft/mc-mods/jei"}
 ];
+const FABRIC_API="fabric-api-1.21.1.jar";
+const ADMIN_USER="seppgielen";
+const $=s=>document.querySelector(s);
 
-// Fabric API goes with the own mods (also downloadable on its own)
-const FABRIC_API = "fabric-api-1.21.1.jar";
+const DB={ get users(){return JSON.parse(localStorage.getItem("sm_users")||"{}")}, set users(v){localStorage.setItem("sm_users",JSON.stringify(v))} };
+let session=JSON.parse(localStorage.getItem("sm_session")||"null");
+function myMods(){ try{return JSON.parse(localStorage.getItem("sm_mymods")||"[]")}catch(e){return []} }
+function setMyMods(v){ localStorage.setItem("sm_mymods",JSON.stringify(v)); }
+function log(){ try{return JSON.parse(localStorage.getItem("sm_log")||"[]")}catch(e){return []} }
+function addLog(e){ const l=log(); l.unshift(e); localStorage.setItem("sm_log",JSON.stringify(l.slice(0,300))); if(isAdmin())renderLog(); }
 
-// ---------- storage (only in this browser) ----------
-const DB = {
-  get users(){ return JSON.parse(localStorage.getItem("sm_users")||"{}"); },
-  set users(v){ localStorage.setItem("sm_users", JSON.stringify(v)); }
-};
-let session = JSON.parse(localStorage.getItem("sm_session")||"null");
-let uploads = []; // own uploads in this session
-
-const ADMIN_USER = "seppgielen"; // admin name
-
-const $ = s => document.querySelector(s);
-function save(){ localStorage.setItem("sm_session", JSON.stringify(session)); }
-function curUser(){ return session ? DB.users[session.name] : null; }
-function isAdmin(){ return session && session.name.toLowerCase().startsWith(ADMIN_USER); }
+function save(){localStorage.setItem("sm_session",JSON.stringify(session))}
+function curUser(){return session?DB.users[session.name]:null}
+function isAdmin(){return session && session.name.toLowerCase().startsWith(ADMIN_USER)}
+function who(){return session?session.name:"guest"}
 
 function refresh(){
-  const u = curUser();
-  if(session && u){
-    $("#userPill").innerHTML = (isAdmin()?"👑 ":"🙂 ") + session.name;
-    $("#loginBtn").classList.add("hidden");
-    $("#logoutBtn").classList.remove("hidden");
-  } else {
-    $("#userPill").innerHTML = "Not logged in";
-    $("#loginBtn").classList.remove("hidden");
-    $("#logoutBtn").classList.add("hidden");
-  }
-  const loggedIn = !!(session && u);
-  $("#drop").classList.toggle("hidden", !loggedIn);
-  $("#dropLocked").classList.toggle("hidden", loggedIn);
-  if(isAdmin()){
-    $("#adminBar").classList.remove("hidden");
-    $("#userCount").textContent = Object.keys(DB.users).length;
-  } else $("#adminBar").classList.add("hidden");
+  const u=curUser();
+  if(session&&u){ $("#userPill").innerHTML=(isAdmin()?"👑 ":"🙂 ")+session.name; $("#loginBtn").classList.add("hidden"); $("#logoutBtn").classList.remove("hidden"); }
+  else { $("#userPill").innerHTML="Not logged in"; $("#loginBtn").classList.remove("hidden"); $("#logoutBtn").classList.add("hidden"); }
+  if(isAdmin()){ $("#adminBar").classList.remove("hidden"); $("#userCount").textContent=Object.keys(DB.users).length; renderLog(); }
+  else $("#adminBar").classList.add("hidden");
   renderMods();
 }
 
-let query = "", filter = "all";
-function matchFilter(m){
-  if(filter==="mine") return m.local;
-  if(filter==="1.21.1") return m.mc==="1.21.1";
-  if(filter==="26.3") return m.mc==="26.3";
-  return true;
-}
-function matchQuery(m){
-  if(!query) return true;
-  return (m.name+" "+(m.info||"")).toLowerCase().includes(query);
-}
+let query="",filter="all";
+function allMods(){ return [...MODS, ...myMods()]; }
+function matchFilter(m){ if(filter==="mine")return !!m.custom; if(filter==="1.21.1")return m.mc==="1.21.1"; if(filter==="26.3")return m.mc==="26.3"; return true; }
+function matchQuery(m){ if(!query)return true; return (m.name+" "+(m.info||"")).toLowerCase().includes(query); }
 
 function renderMods(){
-  const g = $("#modGrid"); g.innerHTML=""; let shown=0;
-  [...MODS, ...uploads].filter(m=>matchFilter(m)&&matchQuery(m)).forEach(m=>{
+  const g=$("#modGrid"); g.innerHTML=""; let shown=0;
+  allMods().filter(m=>matchFilter(m)&&matchQuery(m)).forEach(m=>{
     shown++;
-    const card = document.createElement("div"); card.className="card";
-    let actions;
-    if(m.extern){
-      actions = `<a href="${m.curseforge}" target="_blank" rel="noopener"><button class="btn-green">Open on CurseForge</button></a>`;
-    } else {
-      actions = `<button class="btn-green" onclick="play('${m.id}')">▶ Play</button>`;
-    }
-    card.innerHTML = `
-      <div class="row" style="justify-content:space-between;align-items:center">
-        <h3>${m.name}</h3>
-        <span class="tag ${m.extern?'mc':'free'}">${m.extern?'external':'free'}</span>
-      </div>
-      <div class="row"><span class="tag mc">Minecraft ${m.mc}</span>${m.fabric?'<span class="tag mc">Fabric</span>':''}${m.local?'<span class="tag mc">your upload</span>':''}</div>
+    const card=document.createElement("div"); card.className="card";
+    let head = m.custom&&m.icon ? `<div class="chead"><img src="${m.icon}"><h3>${m.name}</h3></div>` : `<h3>${m.name}</h3>`;
+    let actions = m.extern
+      ? `<a class="navbtn btn-green" href="${m.curseforge}" target="_blank" rel="noopener" style="color:#fff">Open on CurseForge</a>`
+      : `<button class="btn-green" data-play="${m.id}">▶ Play</button>`;
+    let adminBtns = (isAdmin()&&m.custom) ? `<button class="btn-warn" data-warn="${m.id}">⚠ Warn</button><button class="btn-red" data-del="${m.id}">🗑 Delete</button>` : "";
+    card.innerHTML=`
+      <div class="row" style="justify-content:space-between;align-items:center">${head}
+        <span class="tag ${m.extern?'mc':'free'}">${m.extern?'external':(m.custom?'your mod':'free')}</span></div>
+      <div class="row"><span class="tag mc">Minecraft ${m.mc}</span>${m.fabric?'<span class="tag mc">Fabric</span>':''}${m.warned?'<span class="tag warn">⚠ warning</span>':''}</div>
       <p>${m.info||""}</p>
-      <div class="row">${actions}</div>`;
+      <div class="row">${actions}${adminBtns}</div>`;
     g.appendChild(card);
   });
-  $("#noResult").classList.toggle("hidden", shown>0);
+  $("#noResult").classList.toggle("hidden",shown>0);
+  g.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>play(b.dataset.play));
+  g.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>delMod(b.dataset.del));
+  g.querySelectorAll("[data-warn]").forEach(b=>b.onclick=()=>warnMod(b.dataset.warn));
 }
 
-$("#search").oninput = e=>{ query = e.target.value.trim().toLowerCase(); renderMods(); };
-document.querySelectorAll("#filters .chip").forEach(c=> c.onclick=()=>{
-  document.querySelectorAll("#filters .chip").forEach(x=>x.classList.remove("active"));
-  c.classList.add("active"); filter = c.dataset.filter; renderMods();
-});
+$("#search").oninput=e=>{query=e.target.value.trim().toLowerCase();renderMods()};
+document.querySelectorAll("#filters .chip").forEach(c=>c.onclick=()=>{document.querySelectorAll("#filters .chip").forEach(x=>x.classList.remove("active"));c.classList.add("active");filter=c.dataset.filter;renderMods()});
 
-// ---------- play = ask, then choose zip or jar ----------
-window.play = function(id){
-  const m = [...MODS, ...uploads].find(x=>x.id===id);
-  if(m.local){
-    $("#playBody").innerHTML = `
-      <h3>▶ ${m.name}</h3>
-      <p style="font-size:15px;line-height:1.6">Minecraft can't be linked to this website yet.<br>Do you want to download it?</p>
-      <div class="row" style="margin-top:16px">
-        <button class="btn-green" id="dlLocal">Yes, download</button>
-        <button class="btn-ghost" data-close>No</button>
-      </div>`;
-    $("#playDlg").showModal();
-    $("#playBody [data-close]").onclick = ()=> $("#playDlg").close();
-    $("#dlLocal").onclick = ()=>{ triggerDownload(m.url, m.file); $("#playDlg").close(); };
-    return;
-  }
-  $("#playBody").innerHTML = `
-    <h3>▶ ${m.name}</h3>
+function dl(url,name){const a=document.createElement("a");a.href=url;a.download=name||"";document.body.appendChild(a);a.click();a.remove();}
+
+function play(id){
+  const m=allMods().find(x=>x.id===id); if(!m)return;
+  const shots = (m.custom&&m.shots&&m.shots.length) ? `<div class="shots">${m.shots.map(s=>`<img src="${s}">`).join("")}</div>` : "";
+  $("#playBody").innerHTML=`
+    <h3>▶ ${m.name}</h3>${shots}
     <p style="font-size:15px;line-height:1.6">Minecraft can't be linked to this website yet.<br>Do you want to download it?</p>
     <p style="color:var(--dim);font-size:14px">Which file do you want?</p>
     <div class="row" style="margin-top:6px">
       <button class="btn-green" id="getZip">ZIP (CurseForge)</button>
       <button class="btn-green" id="getJar">JAR (mods folder)</button>
-      <button class="btn-ghost" data-close>No</button>
-    </div>
-    <div class="note"><b>ZIP</b> = easiest: import in CurseForge. <b>JAR</b> = put it in the mods folder yourself.</div>`;
+      <button class="btn-ghost" data-close>No</button></div>
+    <div class="note"><b>ZIP</b> = import in CurseForge. <b>JAR</b> = put it in the mods folder yourself.</div>`;
   $("#playDlg").showModal();
-  $("#playBody [data-close]").onclick = ()=> $("#playDlg").close();
-  $("#getZip").onclick = ()=> downloadMod(m, "zip");
-  $("#getJar").onclick = ()=> downloadMod(m, "jar");
-};
-
-function downloadMod(m, type){
-  if(type==="zip" && m.zip){ triggerDownload(m.zip, m.zip); }
-  else { triggerDownload(m.file, m.file); }
-  let steps;
-  if(type==="zip"){
-    steps = `<ol><li>Open CurseForge &rarr; <b>Create Custom Profile</b> &rarr; <b>Import</b> &rarr; choose <code>${m.zip}</code>.</li><li>Click <b>Play</b>. Fabric API is already included.</li></ol>`;
-  } else {
-    steps = `<ol><li>Take a profile with Minecraft ${m.mc} and Fabric${m.fabric?' (with Fabric API)':''}.</li><li>Open the <code>mods</code> folder and put <code>${m.file}</code> in it.</li></ol>`
-      + (m.fabric ? `<div class="note">Need Fabric API? Also download <a href="${FABRIC_API}" download style="color:var(--pink)">${FABRIC_API}</a> and put it in <code>mods</code> too.</div>` : "");
-  }
-  $("#playBody").innerHTML = `
-    <h3>▶ ${m.name}</h3>
-    <p style="color:var(--dim)">The ${type.toUpperCase()} is downloading. Here's how to add it to Minecraft:</p>
-    ${steps}
-    <div class="row" style="margin-top:4px"><button class="btn-ghost" data-close>Done</button></div>`;
-  $("#playBody [data-close]").onclick = ()=> $("#playDlg").close();
+  $("#playBody [data-close]").onclick=()=>$("#playDlg").close();
+  $("#getZip").onclick=()=>downloadMod(m,"zip");
+  $("#getJar").onclick=()=>downloadMod(m,"jar");
 }
 
-function triggerDownload(url, name){
-  const a=document.createElement("a"); a.href=url; a.download=name||""; document.body.appendChild(a); a.click(); a.remove();
+function downloadMod(m,type){
+  if(m.custom){
+    if(type==="zip") dl(m.zip,m.zipName); else dl(m.jar,m.jarName);
+  } else {
+    if(type==="zip"&&m.zip) dl(m.zip,m.zip); else dl(m.file,m.file);
+  }
+  addLog({t:Date.now(),user:who(),mod:m.name,type:"download",kind:type.toUpperCase()});
+  let steps = type==="zip"
+    ? `<ol><li>Open CurseForge &rarr; <b>Create Custom Profile</b> &rarr; <b>Import</b> &rarr; choose the zip.</li><li>Click <b>Play</b>.</li></ol>`
+    : `<ol><li>Profile with Minecraft ${m.mc} and Fabric${m.fabric?' (with Fabric API)':''}.</li><li>Put the .jar in the <code>mods</code> folder.</li></ol>`+(m.fabric&&!m.custom?`<div class="note">Need Fabric API? Also get <a href="${FABRIC_API}" download style="color:var(--pink)">${FABRIC_API}</a>.</div>`:"");
+  $("#playBody").innerHTML=`<h3>▶ ${m.name}</h3><p style="color:var(--dim)">The ${type.toUpperCase()} is downloading.</p>${steps}<div class="row"><button class="btn-ghost" data-close>Done</button></div>`;
+  $("#playBody [data-close]").onclick=()=>$("#playDlg").close();
 }
 
-// ---------- login ----------
-function openLogin(){ $("#loginDlg").showModal(); }
-$("#loginBtn").onclick = openLogin;
-$("#logoutBtn").onclick = ()=>{ session=null; save(); refresh(); };
-$("#doLogin").onclick = ()=>{
-  const name=$("#inName").value.trim(); const pin=$("#inPin").value.trim();
-  if(!name||!pin){ alert("Enter a name and a pin."); return; }
-  const users=DB.users;
-  if(users[name]){
-    if(users[name].pin!==pin){ alert("Wrong pin."); return; }
-  } else {
-    users[name]={pin:pin}; DB.users=users;
-  }
-  session={name:name}; save();
-  $("#loginDlg").close(); $("#inPin").value="";
-  refresh();
-};
-
-// ---------- upload ----------
-const drop=$("#drop"), fileIn=$("#fileIn");
-drop.onclick=()=>fileIn.click();
-drop.ondragover=e=>{e.preventDefault();drop.classList.add("hot")};
-drop.ondragleave=()=>drop.classList.remove("hot");
-drop.ondrop=e=>{e.preventDefault();drop.classList.remove("hot"); if(e.dataTransfer.files[0]) addUpload(e.dataTransfer.files[0]);};
-fileIn.onchange=()=>{ if(fileIn.files[0]) addUpload(fileIn.files[0]); };
-function addUpload(f){
-  if(!session){ alert("Log in first to upload."); openLogin(); return; }
-  if(!/\.(jar|zip)$/i.test(f.name)){ alert("Only .jar or .zip."); return; }
-  const url=URL.createObjectURL(f);
-  uploads.push({id:"up_"+Date.now(), name:f.name.replace(/\.(jar|zip)$/i,""), mc:"?", local:true, url:url, file:f.name,
-    fabric:/\.jar$/i.test(f.name), info:"Your own upload ("+(f.size/1024|0)+" KB)."});
+// ---- admin: delete with warning + warn ----
+function delMod(id){
+  const list=myMods(); const m=list.find(x=>x.id===id); if(!m)return;
+  if(!confirm("⚠ Warning: delete the mod \""+m.name+"\"? This cannot be undone.")) return;
+  setMyMods(list.filter(x=>x.id!==id));
+  addLog({t:Date.now(),user:who(),mod:m.name,type:"deleted"});
+  renderMods();
+}
+function warnMod(id){
+  const list=myMods(); const m=list.find(x=>x.id===id); if(!m)return;
+  const txt=prompt("Warning for \""+m.name+"\" (reason):","");
+  if(txt===null) return;
+  m.warned=txt||"flagged by admin";
+  setMyMods(list);
+  addLog({t:Date.now(),user:who(),mod:m.name,type:"warning",text:m.warned});
   renderMods();
 }
 
-document.querySelectorAll("[data-close]").forEach(b=> b.onclick=e=> e.target.closest("dialog").close());
+// ---- notifications box ----
+function renderLog(){
+  const l=log(); $("#logCount").textContent=l.length;
+  const box=$("#logBox");
+  box.innerHTML = l.length ? l.map(e=>{
+    const d=new Date(e.t).toLocaleString();
+    if(e.type==="download") return `<div>⬇ <b>${e.user}</b> downloaded <b>${e.mod}</b> (${e.kind}) &middot; <span style="color:var(--dim)">${d}</span></div>`;
+    if(e.type==="warning") return `<div>⚠ warning on <b>${e.mod}</b>: ${e.text} &middot; <span style="color:var(--dim)">${d}</span></div>`;
+    if(e.type==="deleted") return `<div>🗑 <b>${e.user}</b> deleted <b>${e.mod}</b> &middot; <span style="color:var(--dim)">${d}</span></div>`;
+    return `<div>${e.type} &middot; ${d}</div>`;
+  }).join("") : `<div style="color:var(--dim)">No notifications yet.</div>`;
+}
+$("#toggleLog").onclick=()=>{ const b=$("#logBox"); b.classList.toggle("hidden"); $("#toggleLog").textContent=b.classList.contains("hidden")?"Show notifications":"Hide notifications"; };
+$("#clearLog").onclick=()=>{ if(confirm("Clear all notifications?")){ localStorage.setItem("sm_log","[]"); renderLog(); } };
 
+// ---- login ----
+$("#loginBtn").onclick=()=>$("#loginDlg").showModal();
+$("#logoutBtn").onclick=()=>{session=null;save();refresh()};
+$("#doLogin").onclick=()=>{
+  const name=$("#inName").value.trim(),pin=$("#inPin").value.trim();
+  if(!name||!pin){alert("Enter a name and a pin.");return;}
+  const users=DB.users;
+  if(users[name]){ if(users[name].pin!==pin){alert("Wrong pin.");return;} } else { users[name]={pin:pin}; DB.users=users; }
+  session={name:name};save();$("#loginDlg").close();$("#inPin").value="";refresh();
+};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=e=>e.target.closest("dialog").close());
 refresh();
 </script>
 </body>
